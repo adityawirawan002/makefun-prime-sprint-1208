@@ -68,7 +68,7 @@ against a brute-force coprime count for small `x` and every `a` in 6..11.
 
 ## Timing (CPython 3.13.18, Docker, 1 CPU, 1024 MB)
 
-End to end, `python3.13 main.py`, CPU time per run, median of 7:
+End to end, `python3.13 main.py`, CPU time per run, median of 15:
 
 | N | entry CPU (median of 15) | net of null control |
 |---|---|---|
