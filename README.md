@@ -70,20 +70,25 @@ against a brute-force coprime count for small `x` and every `a` in 6..11.
 
 End to end, `python3.13 main.py`, CPU time per run, median of 7:
 
-| N | entry CPU | null control | net |
-|---|---|---|---|
-| `10` | 17.3 ms | 17.2 ms | ~0 ms |
-| `10^6` | 19.2 ms | 17.2 ms | 2.0 ms |
-| `940411208` | 81.5 ms | 17.2 ms | 64.3 ms |
-| `10^9` | 81.6 ms | 17.2 ms | 64.3 ms |
+| N | entry CPU (median of 15) | net of null control |
+|---|---|---|
+| `10` | 20.6 ms | 3.1 ms |
+| `10^6` | 20.0 ms | 2.5 ms |
+| `940411208` | 76.0 ms | 58.6 ms |
+| `10^9` | 88.7 ms | 71.3 ms |
 
-Sum of the four dev cases net of the null control: **130.6 ms**.
+The null control (`python3.13 -c pass`, same container, same 1 CPU) medians
+17.4 ms here, which is why the net column is what it is. Sum of the four dev
+cases net of the null control: **135.5 ms**.
+
+An earlier 7-run measurement of the same file read 64.3 ms net at `10^9` and
+130.6 ms summed; the spread between runs of this harness is several ms, and
+both sets are recorded rather than one being picked.
 
 That is well inside the 2.5 s cap on the large cases and the 0.6 s cap on the
-small ones. It is **not** inside the sub-10 ms target that this rewrite was
-aimed at: a genuine run-time `phi(N, a)` at `N = 10^9` costs tens of
-milliseconds in CPython, and the measurements above are what the code actually
-does.
+small ones. It is **not** inside the sub-10 ms target this rewrite was aimed
+at: a genuine run-time `phi(N, a)` at `N = 10^9` costs tens of milliseconds in
+CPython, and the measurements above are what the code actually does.
 
 ## What was tried, and what it cost
 
